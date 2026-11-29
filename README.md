@@ -1,4 +1,4 @@
-# Wtyczka LubimyCzytać do Calibre
+# Wtyczka LubimyCzytać do Calibre [![Release](https://img.shields.io/github/v/release/BeckyDTP/lubimyczytac-calibre.svg)](https://github.com/BeckyDTP/lubimyczytac-calibre/releases/latest)
 
 Wtyczka źródła metadanych dla programu [Calibre](https://calibre-ebook.com/), pobierająca dane książek i okładki z serwisu [LubimyCzytać](https://lubimyczytac.pl/).
 
