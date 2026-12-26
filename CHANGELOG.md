@@ -2,8 +2,9 @@
 
 Wpisy są po angielsku, bo te same notatki publikujemy w wątku wtyczki na forum MobileRead. Najnowsza wersja na górze.
 
-## Unreleased
-- Fixed: HTML entities in author names are now decoded, so an author with a nickname in quotation marks is no longer written to calibre with a literal `&quot;` in the name. Reported on GitHub (#2).
+## Wersja 2.4.5 – 26 Dec 2026
+*Wydanie przygotowane przez Becky.*
+- Fixed: HTML entities in author names are now decoded, so an author with a nickname in quotation marks (for example 'Marcin "edi" Grygo', LubimyCzytac ID 5271536) is no longer written to calibre with a literal `&quot;` in the name. Reported on GitHub (#2).
 - Added: Tests for author names (tests/test_authors.py).
 
 ## Wersja 2.4.4 – 27 Oct 2026
