@@ -11,6 +11,7 @@ tests/
   test_editions.py  inne wydania: lista pobierana raz i tylko gdy potrzebna; skan ISBN z limitami
   test_deadline.py  limit czasu identify(): bez nowych zapytań po limicie, bez czekania na wiszące Workery
   test_series.py    cykl: nazwa zawsze napisem, numer tomu liczbą albo None (tom 0 zostaje); strażnik typów Metadata
+  test_authors.py   autorzy: encje HTML w nazwie (np. pseudonim w cudzysłowie) z każdego źródła
   recorded.json     81 zapytań do LC z 2026-10-14: {adres: [[tytuł, [autorzy], href], ...]}
   harness/stubs/    atrapy calibre, polyglot, mechanize, qt – tylko to, czego używa wtyczka
 ```
@@ -24,6 +25,7 @@ python3 test_hint.py                      # identify() z pustą stroną LC: kied
 python3 test_editions.py                  # Worker na atrapie LC liczącej żądania: wydania i skan ISBN
 python3 test_deadline.py                  # limit czasu identify()
 python3 test_series.py                    # cykl bez numeru tomu, tom 0, ensure_metadata_types
+python3 test_authors.py                   # encje HTML w nazwach autorów
 ```
 
 Kod wtyczki jest ładowany wprost z katalogu nadrzędnego; inny katalog wskazuje zmienna

@@ -2,6 +2,10 @@
 
 Wpisy są po angielsku, bo te same notatki publikujemy w wątku wtyczki na forum MobileRead. Najnowsza wersja na górze.
 
+## Unreleased
+- Fixed: HTML entities in author names are now decoded, so an author with a nickname in quotation marks is no longer written to calibre with a literal `&quot;` in the name. Reported on GitHub (#2).
+- Added: Tests for author names (tests/test_authors.py).
+
 ## Wersja 2.4.4 – 27 Oct 2026
 *Wydanie przygotowane przez Becky.*
 - Fixed: Books whose LubimyCzytac cycle has no volume number (for example 'Grim i Oro. Starcie dwóch koron', listed in the 'Lightlark' cycle without a 'tom N') could not be downloaded at all: calibre reported 'Nieudane pobieranie metadanych' with `TypeError: Argument must be bytes or unicode, got 'list'`. The cycle name was handed to calibre as a one-element list; it is now always a string, and a missing volume number leaves the series index untouched instead of forcing a value. Reported on MobileRead.

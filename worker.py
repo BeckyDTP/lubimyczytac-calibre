@@ -984,7 +984,8 @@ class Worker(Thread):
         books:author>`` (autorzy rozdzieleni przecinkami), atrybut
         ``data-ga-book-authors`` sekcji książki, JSON-LD (``author`` –
         obiekt lub lista obiektów ``Person``), wreszcie odsyłacze w HTML.
-        Zwraca ``None``, gdy nie znaleziono żadnego autora.
+        Nazwy ze wszystkich źródeł przechodzą przez ``clean_author_name``
+        (encje HTML). Zwraca ``None``, gdy nie znaleziono żadnego autora.
         """
 
         authors = []
@@ -997,11 +998,8 @@ class Worker(Thread):
         if author_meta:
             authors_raw = author_meta[0]
 
-            # Zamiana encji HTML
-            authors_raw = authors_raw.replace('&nbsp;', ' ')
-
             for author in authors_raw.split(','):
-                author = author.strip()
+                author = clean_author_name(author)
 
                 if author and author not in authors:
                     self.log.info(
@@ -1021,7 +1019,7 @@ class Worker(Thread):
                 authors_raw = ga_authors[0]
 
                 for author in authors_raw.split(','):
-                    author = author.strip()
+                    author = clean_author_name(author)
 
                     if author and author not in authors:
                         self.log.info(
@@ -1045,7 +1043,7 @@ class Worker(Thread):
 
                         # unicode (six), nie str – w Pythonie 2 napisy z JSON są typu unicode
                         if isinstance(author, unicode):
-                            author = author.strip()
+                            author = clean_author_name(author)
 
                             if author and author not in authors:
                                 self.log.info(
@@ -1062,7 +1060,7 @@ class Worker(Thread):
 
             for author_node in author_nodes:
                 if author_node.text is not None:
-                    author = author_node.text.strip()
+                    author = clean_author_name(author_node.text)
 
                     if author and author not in authors:
                         self.log.info(
@@ -1845,6 +1843,16 @@ def normalize_edition_title(title):
         return ''
     title = html_unescape(unicode(title))
     return ' '.join(title.split())
+
+def clean_author_name(name):
+    """
+    Nazwa autora bez encji HTML i zbędnych odstępów. LC podwójnie koduje znaki
+    w ``<meta books:author>``, więc po odczycie strony pseudonim w cudzysłowie
+    wciąż ma postać ``&quot;...&quot;``. Pusty napis dla ``None``.
+    """
+    if not name:
+        return ''
+    return ' '.join(html_unescape(unicode(name)).split())
 
 def html_escape(text):
     """Minimalne kodowanie tekstu wstawianego do HTML komentarza (``&``, ``<``, ``>``)."""
